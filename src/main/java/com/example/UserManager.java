@@ -73,4 +73,12 @@ public class UserManager {
     public String getUserInfo() {
         return "Username: " + username + ", Email: " + email;
     }
+        public void updateProfile(String newEmail, String newAddress) {
+        this.email = newEmail;
+        this.address = newAddress;
+    }
+    
+    public boolean isAdult() {
+        return age >= 18;
+    }
 }

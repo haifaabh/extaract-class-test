@@ -1,6 +1,9 @@
 package com.example;
 
 import org.junit.Test;
+
+import com.example.UserManager;
+
 import static org.junit.Assert.*;
 
 public class UserManagerTest {
@@ -47,5 +50,27 @@ public class UserManagerTest {
         String info = user.getUserInfo();
         assertTrue(info.contains("john"));
         assertTrue(info.contains("john@example.com"));
+    }
+
+        @Test
+    public void testUpdateProfile() {
+        UserManager user = new UserManager("john", "john@example.com", "password123");
+        user.updateProfile("newemail@example.com", "123 Main St");
+        assertEquals("newemail@example.com", user.getEmail());
+        assertEquals("123 Main St", user.getAddress());
+    }
+    
+    @Test
+    public void testIsAdult() {
+        UserManager user = new UserManager("john", "john@example.com", "password123");
+        user.setAge(20);
+        assertTrue(user.isAdult());
+    }
+    
+    @Test
+    public void testIsNotAdult() {
+        UserManager user = new UserManager("john", "john@example.com", "password123");
+        user.setAge(15);
+        assertFalse(user.isAdult());
     }
 }
